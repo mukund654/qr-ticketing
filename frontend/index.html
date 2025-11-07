@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Ticketing System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">🚌 QR Ticketing System</div>
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showSection('user-register')">User Registration</a></li>
+                <li><a href="#" onclick="showSection('user-dashboard')">My Dashboard</a></li>
+                <li><a href="#" onclick="showSection('conductor-scan')">Conductor Scan</a></li>
+                <li><a href="#" onclick="showSection('analytics')">Analytics</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- User Registration Section -->
+        <section id="user-register" class="section active">
+            <h1>User Registration</h1>
+            <form id="registrationForm" class="form">
+                <div class="form-group">
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Gender:</label>
+                    <select id="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="MALE">Male</option>
+                        <option value="FEMALE">Female</option>
+                        <option value="OTHER">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Ticket Category:</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="FREE_WOMEN_PASS">Free Women Pass</option>
+                        <option value="STUDENT">Student</option>
+                        <option value="SENIOR_CITIZEN">Senior Citizen</option>
+                        <option value="REGULAR">Regular</option>
+                        <option value="MONTHLY_PASS">Monthly Pass</option>
+                        <option value="DISABLED">Disabled</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Age:</label>
+                    <input type="number" id="age">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address:</label>
+                    <textarea id="address"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+
+            <div id="registrationMessage" class="message"></div>
+        </section>
+
+        <!-- User Dashboard Section -->
+        <section id="user-dashboard" class="section">
+            <h1>My Dashboard</h1>
+            
+            <div class="dashboard-search">
+                <input type="number" id="userId" placeholder="Enter your User ID">
+                <button class="btn btn-primary" onclick="loadUserDashboard()">Load</button>
+            </div>
+
+            <div id="dashboardContent" class="dashboard-content">
+                <div id="userInfo" class="user-info"></div>
+                <div id="qrCodeDisplay" class="qr-display"></div>
+                <div id="journeyHistory" class="journey-history"></div>
+            </div>
+        </section>
+
+        <!-- Conductor Scan Section -->
+        <section id="conductor-scan" class="section">
+            <h1>QR Code Scanning (Conductor)</h1>
+            
+            <div class="scan-form">
+                <div class="form-group">
+                    <label for="qrCode">Enter QR Code or Scan:</label>
+                    <input type="text" id="qrCode" placeholder="TICKET-XXXX-XXXXXXXX" autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label for="busNumber">Bus Number:</label>
+                    <input type="text" id="busNumber" placeholder="e.g., DL-1234">
+                </div>
+
+                <div class="form-group">
+                    <label for="routeNumber">Route Number:</label>
+                    <input type="text" id="routeNumber" placeholder="e.g., 105">
+                </div>
+
+                <div class="form-group">
+                    <label for="fromStop">From Stop:</label>
+                    <input type="text" id="fromStop" placeholder="Starting point">
+                </div>
+
+                <div class="form-group">
+                    <label for="toStop">To Stop:</label>
+                    <input type="text" id="toStop" placeholder="Destination">
+                </div>
+
+                <div class="form-group">
+                    <label for="fare">Fare (₹):</label>
+                    <input type="number" id="fare" step="0.01" placeholder="25.00">
+                </div>
+
+                <div class="form-group">
+                    <label for="conductorId">Conductor ID:</label>
+                    <input type="text" id="conductorId" placeholder="Your ID">
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City:</label>
+                    <input type="text" id="city" placeholder="e.g., Delhi">
+                </div>
+
+                <button class="btn btn-primary" onclick="scanTicket()">Scan & Record</button>
+            </div>
+
+            <div id="scanMessage" class="message"></div>
+            <div id="scanResult" class="scan-result"></div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="section">
+            <h1>Analytics Dashboard</h1>
+            
+            <div class="analytics-container">
+                <div class="analytics-card">
+                    <h3>Total Beneficiaries</h3>
+                    <div id="totalBeneficiaries" class="stat-value">0</div>
+                </div>
+
+                <div class="analytics-card">
+                    <h3>Free Journeys (Today)</h3>
+                    <div id="todayFreeJourneys" class="stat-value">0</div>
+                </div>
+            </div>
+
+            <div class="date-filter">
+                <label for="startDate">Start Date:</label>
+                <input type="datetime-local" id="startDate">
+                
+                <label for="endDate">End Date:</label>
+                <input type="datetime-local" id="endDate">
+                
+                <button class="btn btn-primary" onclick="getAnalytics()">Get Analytics</button>
+            </div>
+
+            <div id="analyticsResult" class="analytics-result"></div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 QR Ticketing System. Reducing paper, improving efficiency.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
